@@ -1,0 +1,47 @@
+PLAY-BY-PLAY  clip1   (8 plays, 21 touches)
+========================================================================
+
+Play 1  [0:00.4 - 0:01.2, 0.8 s]  3 touch(es), 0 pass(es), 0 turnover(s)
+  0:00.4  START  ?#9 picks up the puck
+  0:01.0  CHANGE   ?#9 -> A#17  (team of one player unknown; direct exchange, 0.02 s)
+  0:01.1  CHANGE   A#17 -> ?#22  (team of one player unknown; direct exchange, 0.03 s)
+  0:01.2  END    ?#22 - puck went out of sight (boards, crowd, camera)
+
+Play 2  [0:02.2 - 0:02.4, 0.2 s]  2 touch(es), 0 pass(es), 0 turnover(s)
+  0:02.2  START  ?#250 picks up the puck
+  0:02.4  CHANGE   ?#250 -> B#11  (team of one player unknown; direct exchange, 0.02 s)
+  0:02.4  END    B#11 - puck sent into open ice (shot, dump or clear), nobody picked it up
+
+Play 3  [0:05.5 - 0:07.2, 1.7 s]  2 touch(es), 1 pass(es), 0 turnover(s)
+  0:05.5  START  B#49 picks up the puck
+  0:06.7  PASS     B#49 -> B#51  (team B keeps the puck (could be a tracker ID change: check video); direct exchange, 0.02 s)
+  0:07.2  END    B#51 - puck went out of sight (boards, crowd, camera)
+
+Play 4  [0:10.1 - 0:10.4, 0.3 s]  1 touch(es), 0 pass(es), 0 turnover(s)
+  0:10.1  START  B#260 picks up the puck
+  0:10.4  END    B#260 - puck went out of sight (boards, crowd, camera)
+
+Play 5  [0:13.0 - 0:14.5, 1.5 s]  3 touch(es), 0 pass(es), 1 turnover(s)
+  0:13.0  START  A#280 picks up the puck
+  0:13.6  TURNOVER A#280 -> B#281  (interception / loose puck won; puck travelled in open ice, 0.55 s)
+  0:14.4  CHANGE   B#281 -> ?#270  (team of one player unknown; direct exchange, 0.02 s)
+  0:14.5  END    ?#270 - puck went out of sight (boards, crowd, camera)
+
+Play 6  [0:17.3 - 0:18.6, 1.3 s]  3 touch(es), 0 pass(es), 0 turnover(s)
+  0:17.3  START  B#143 picks up the puck
+  0:18.2  CONTEST  B#143 -> A#140  (brief touch by A#140; puck travelled in open ice, 0.63 s)
+  0:18.3  CONTEST  A#140 -> B#294  (team B wins it back; direct exchange, 0.02 s)
+  0:18.6  END    B#294 - puck went out of sight (boards, crowd, camera)
+
+Play 7  [0:20.2 - 0:24.4, 4.2 s]  6 touch(es), 2 pass(es), 1 turnover(s)
+  0:20.2  START  B#167 picks up the puck
+  0:20.6  CONTEST  B#167 -> A#280  (brief touch by A#280; direct exchange, 0.02 s)
+  0:20.8  CONTEST  A#280 -> B#167  (team B wins it back; direct exchange, 0.02 s)
+  0:23.7  PASS     B#167 -> B#298  (team B keeps the puck; puck travelled in open ice, 0.67 s)
+  0:24.1  TURNOVER B#298 -> A#206  (takeaway in a puck battle; direct exchange, 0.02 s)
+  0:24.4  PASS     A#206 -> A#186  (team A keeps the puck (could be a tracker ID change: check video); direct exchange, 0.02 s)
+  0:24.4  END    A#186 - puck sent into open ice (shot, dump or clear), nobody picked it up
+
+Play 8  [0:26.4 - 0:26.5, 0.1 s]  1 touch(es), 0 pass(es), 0 turnover(s)
+  0:26.4  START  B#311 picks up the puck
+  0:26.5  END    B#311 - puck sent into open ice (shot, dump or clear), nobody picked it up
