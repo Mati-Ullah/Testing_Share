@@ -1,0 +1,17 @@
+play_id,frame,time_s,type,detail,from_id,from_team,to_id,to_team,gap_s,how,contested,puck_dist_px,puck_speed_px_s
+1,98,1.63,turnover,possession lost,1,B,280,A,0.02,direct exchange,False,0.6,35.2
+3,390,6.51,pass,team B keeps the puck,284,B,56,B,0.02,direct exchange,False,1.0,62.9
+3,403,6.72,pass,team B keeps the puck,56,B,284,B,0.02,direct exchange,False,1.1,65.5
+3,517,8.63,turnover,possession lost,284,B,285,A,0.02,direct exchange,False,3.6,216.1
+3,621,10.36,pass,team A keeps the puck,285,A,288,A,0.02,direct exchange,False,7.2,431.5
+3,651,10.86,turnover,possession lost,288,A,289,B,0.02,direct exchange,False,1.8,109.9
+3,676,11.28,pass,team B keeps the puck,289,B,130,B,0.02,direct exchange,False,1.8,107.7
+3,713,11.9,turnover,interception / loose puck won,130,B,108,A,0.15,puck travelled in open ice,False,68.4,455.7
+6,1048,17.48,turnover,interception / loose puck won,169,B,294,A,0.88,puck travelled in open ice,False,138.0,156.1
+6,1199,20.0,pass,team A keeps the puck,294,A,201,A,0.97,puck travelled in open ice,False,43.7,45.2
+7,1430,23.86,turnover,possession lost,315,A,225,B,0.7,puck out of sight,False,199.9,285.2
+7,1505,25.11,pass,team B keeps the puck,225,B,308,B,0.02,direct exchange,False,2.6,156.4
+7,1516,25.29,pass,team B keeps the puck,308,B,238,B,0.02,direct exchange,False,15.7,941.8
+7,1523,25.41,pass,team B keeps the puck,238,B,312,B,0.02,direct exchange,False,9.3,557.8
+7,1539,25.68,pass,team B keeps the puck,312,B,308,B,0.02,direct exchange,False,2.8,167.5
+8,1705,28.45,pass,team B keeps the puck,238,B,232,B,0.82,puck travelled in open ice,False,192.7,235.7

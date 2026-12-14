@@ -1,0 +1,9 @@
+play_id,start_frame,end_frame,start_s,end_s,duration_s,touches,players,sequence,started_by,ended_with,team_start,team_end,passes,turnovers,contests,unknown_changes,ending
+1,4,149,0.07,2.49,2.42,2,2,B#1 -> A#280,B#1,A#280,B,A,0,1,0,0,"puck sent into open ice (shot, dump or clear), nobody picked it up"
+2,276,279,4.6,4.65,0.05,1,1,B#56,B#56,B#56,B,B,0,0,0,0,"puck sent into open ice (shot, dump or clear), nobody picked it up"
+3,362,726,6.04,12.11,6.07,8,7,B#284 -> B#56 -> B#284 -> A#285/92 -> A#288 -> B#289 -> B#130/289 -> A#108,B#284,A#108,B,A,4,3,0,0,"puck went out of sight (boards, crowd, camera)"
+4,795,808,13.26,13.48,0.22,1,1,?#155,?#155,?#155,?,?,0,0,0,0,"puck sent into open ice (shot, dump or clear), nobody picked it up"
+5,895,897,14.93,14.96,0.03,1,1,A#304,A#304,A#304,A,A,0,0,0,0,"puck sent into open ice (shot, dump or clear), nobody picked it up"
+6,968,1204,16.15,20.09,3.94,3,3,B#169 -> A#294 -> A#201,B#169,A#201,B,A,1,1,0,0,"puck went out of sight (boards, crowd, camera)"
+7,1369,1572,22.84,26.23,3.39,6,5,A#315 -> B#225 -> B#308 -> B#238 -> B#312 -> B#308/312/308,A#315,B#308/312/308,A,B,4,1,0,0,"puck sent into open ice (shot, dump or clear), nobody picked it up"
+8,1655,1769,27.61,29.51,1.9,2,2,B#238 -> B#232,B#238,B#232,B,B,1,0,0,0,clip ended
