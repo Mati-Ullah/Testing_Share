@@ -265,7 +265,9 @@ function App(){
  const shell=<div className={(dark?'dark scheme-dark ':'scheme-light ')+'@container flex min-h-screen flex-col bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100'}>
   <Header route={route} go={go} dark={dark} setDark={setDark}/>
   <div className="flex-1">{page}</div>
-  <footer className="mx-auto w-full max-w-7xl px-4 pb-8 pt-4 text-xs text-zinc-500">RinkVision · Academic prototype · Stats are estimates</footer>
+  <footer className="mx-auto w-full max-w-7xl px-4 pb-8 pt-4 text-xs text-zinc-500">
+  © 2026 RinkVision. All rights reserved.
+</footer>
   {toast&&<div className="pointer-events-none sticky bottom-4 z-50 flex justify-center px-4"><div role="status" className="pointer-events-auto rounded-lg bg-zinc-900 px-4 py-2.5 text-sm text-white shadow-lg dark:bg-white dark:text-zinc-900">{toast.msg}</div></div>}
  </div>
 
