@@ -1,0 +1,94 @@
+name: RinkVision frontend
+on:
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: Publish this reviewed main revision to rinkvision-web
+        type: boolean
+        default: false
+  pull_request:
+    paths: ['waqas/ui/**', '.github/workflows/rinkvision.yml']
+  push:
+    branches: [main]
+    paths: ['waqas/ui/**', '.github/workflows/rinkvision.yml']
+permissions:
+  contents: read
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: waqas/ui
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - name: Verify dashboard assets
+        run: |
+          test -s dist/index.html
+          test -s dist/film-loop.mp4
+          test -s dist/film-poster.jpg
+          node -e "const fs=require('fs'); for (const [,p] of fs.readFileSync('dist/index.html','utf8').matchAll(/(?:src|href)=.([/]assets[/][^\x22]+)/g)) fs.accessSync('dist'+p)"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: github.event_name != 'pull_request'
+        with:
+          name: frontend-${{ github.run_id }}-${{ github.run_attempt }}
+          path: waqas/ui/dist/
+          if-no-files-found: error
+          retention-days: 2
+  deploy:
+    needs: frontend
+    if: >-
+      github.repository_id == '1483737498' && github.ref == 'refs/heads/main' &&
+      github.actor_id == '129612505' && github.triggering_actor == 'waqaskh094' &&
+      ((github.event_name == 'workflow_dispatch' && inputs.deploy) ||
+      (github.event_name == 'push' && vars.RINKVISION_AUTO_DEPLOY == 'true'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment: rinkvision-production
+    concurrency: rinkvision-production
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      IMAGE: us-central1-docker.pkg.dev/rinkvision-518017/rv-actions/web:${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - run: rm -rf waqas/web/frontend/dist
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          name: frontend-${{ github.run_id }}-${{ github.run_attempt }}
+          path: waqas/web/frontend/dist
+      - name: Build web image
+        run: |
+          test -s waqas/web/frontend/dist/index.html
+          docker build -t "$IMAGE" waqas/web
+      - uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093
+        with:
+          project_id: rinkvision-518017
+          workload_identity_provider: projects/314113978174/locations/global/workloadIdentityPools/rv-actions/providers/github
+          service_account: rv-gh-deploy@rinkvision-518017.iam.gserviceaccount.com
+      - uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db
+      - name: Publish image and verify service
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          gcloud auth configure-docker us-central1-docker.pkg.dev --quiet
+          docker push "$IMAGE"
+          gcloud run services update rinkvision-web --region=us-central1 --project=rinkvision-518017 --image="$IMAGE" --quiet
+          url=$(gcloud run services describe rinkvision-web --region=us-central1 --format='value(status.url)')
+          curl -fsS --retry 4 "$url/api/health" | jq -e '.status=="up"'
+          test "$(curl -sS -o /dev/null -w '%{http_code}' "$url/api/matches")" = 401
+          echo "Web service healthy at $url" >> "$GITHUB_STEP_SUMMARY"
+
